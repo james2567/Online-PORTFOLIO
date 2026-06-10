@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>James Dio Galbo — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --teal:     #2ec4b6;
+      --coral:    #ff6f61;
+      --navy:     #1a2540;
+      --cream:    #f9f7f4;
+      --white:    #ffffff;
+      --muted:    #6b7280;
+      --card-bg:  rgba(255,255,255,0.93);
+      --shadow:   0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26,37,64,0.96);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1em; letter-spacing: 2px;
+      color: var(--teal); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.88em; font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: var(--teal); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 64px;
+      height: 380px;
+      background: url('bg.jpg') center / cover no-repeat;
+      position: relative;
+      display: flex; align-items: flex-end;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(26,37,64,0.18) 0%, rgba(26,37,64,0.72) 100%);
+    }
+    .hero-birds {
+      position: absolute; top: 30px; right: 40px; z-index: 1;
+      width: 160px; opacity: 0.7;
+      animation: drift 8s ease-in-out infinite;
+    }
+    @keyframes drift {
+      0%,100% { transform: translateX(0) translateY(0); }
+      50%      { transform: translateX(-18px) translateY(-10px); }
+    }
+    .hero-text {
+      position: relative; z-index: 1;
+      padding: 32px 48px; color: #fff;
+    }
+    .hero-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4em; letter-spacing: 3px;
+      line-height: 1.15;
+    }
+    .hero-text .japanese {
+      font-family: 'Pacifico', cursive;
+      font-size: 1em; color: #ffd6d2;
+      margin-top: 4px;
+    }
+    .hero-text .badge {
+      display: inline-block;
+      background: var(--teal);
+      padding: 5px 16px; border-radius: 14px;
+      font-size: 0.82em; font-weight: 600; letter-spacing: 1px;
+      margin-top: 10px;
+    }
+
+    /* ── PROFILE STRIP ── */
+    .profile-strip {
+      background: var(--white);
+      display: flex; align-items: center; gap: 28px;
+      padding: 20px 48px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .profile-strip img {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      border: 4px solid var(--teal);
+      object-fit: cover;
+      box-shadow: var(--shadow);
+      margin-top: -50px;
+      flex-shrink: 0;
+    }
+    .profile-strip .info { flex: 1; }
+    .profile-strip .info .role {
+      color: var(--teal); font-weight: 600; font-size: 0.9em;
+    }
+    .profile-strip .info .bio {
+      color: var(--muted); font-size: 0.85em; margin-top: 3px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 960px; margin: 0 auto;
+      padding: 48px 24px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 32px;
+    }
+
+    /* ── SECTION CARD ── */
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1em; letter-spacing: 2px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8f8f7;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 24px; }
+
+    .info-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.85em; color: #444;
+      margin-bottom: 10px;
+    }
+    .info-row .icon { font-size: 1.1em; flex-shrink: 0; margin-top: 1px; }
+    .info-row a { color: var(--teal); text-decoration: none; }
+    .info-row a:hover { text-decoration: underline; }
+
+    .social-row {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 14px; border-radius: 20px;
+      font-size: 0.8em; font-weight: 600;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .social-btn:hover { opacity: 0.82; }
+    .social-btn.fb   { background: #1877f2; color: #fff; }
+    .social-btn.yt   { background: #ff0000; color: #fff; }
+    .social-btn.ig   { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+    .social-btn.gh   { background: #24292e; color: #fff; }
+
+    /* ── ABOUT SECTION ── */
+    .about-grid { display: flex; flex-direction: column; gap: 14px; }
+    .about-block {
+      padding: 16px 18px; border-radius: 12px;
+      font-size: 0.88em; line-height: 1.75;
+    }
+    .about-block.green  { background: #e6f8f6; color: #045d56; }
+    .about-block.purple { background: #f3edff; color: #4a3f8c; }
+    .about-block.amber  { background: #fff6db; color: #7a5c00; }
+
+    /* ── WORKS SECTION ── */
+    #works { grid-column: 1 / -1; }
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .work-card {
+      background: var(--cream);
+      border: 2px solid #e4f4f2;
+      border-radius: 14px;
+      padding: 20px;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(46,196,182,0.18);
+      border-color: var(--teal);
+    }
+    .work-card .wc-icon { font-size: 1.6em; }
+    .work-card .wc-title { font-weight: 600; font-size: 0.95em; }
+    .work-card .wc-desc  { font-size: 0.8em; color: var(--muted); }
+    .work-card .wc-tag {
+      display: inline-block; align-self: flex-start;
+      background: #e6f8f6; color: var(--teal);
+      padding: 3px 10px; border-radius: 8px;
+      font-size: 0.72em; font-weight: 600;
+    }
+    .work-card.featured { border-color: var(--coral); }
+    .work-card.featured .wc-tag { background: #fff0ee; color: var(--coral); }
+
+    /* ── BUCKET LIST TABLE ── */
+    #bucketlist { grid-column: 1 / -1; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.88em;
+    }
+    thead tr { background: var(--teal); color: #fff; }
+    th, td { padding: 11px 16px; text-align: left; border-bottom: 1px solid #e4f4f2; }
+    tbody tr:hover { background: #e6f8f6; }
+
+    /* ── CONTACT SECTION ── */
+    #contact { grid-column: 1 / -1; }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px;
+      background: var(--cream); border-radius: 12px;
+      border: 1.5px solid #e4f4f2;
+      font-size: 0.85em;
+    }
+    .contact-item .ci-icon { font-size: 1.4em; }
+    .contact-item a { color: var(--teal); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 28px;
+      color: var(--muted); font-size: 0.8em;
+      border-top: 1px solid #e4e4e4;
+    }
+
+    /* ── GARDEN BG on quotations page link area ── */
+    .garden-accent {
+      height: 120px;
+      background: url('garden.jpg') center / cover no-repeat;
+      border-radius: 14px; overflow: hidden;
+      position: relative; grid-column: 1 / -1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .garden-accent::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(26,37,64,0.52);
+      border-radius: 14px;
+    }
+    .garden-accent a {
+      position: relative; z-index: 1;
+      color: #fff; font-weight: 600; font-size: 1em;
+      text-decoration: none; letter-spacing: 1px;
+      border: 2px solid rgba(255,255,255,0.6);
+      padding: 10px 28px; border-radius: 24px;
+      transition: background 0.2s;
+    }
+    .garden-accent a:hover { background: rgba(255,255,255,0.18); }
+
+    @media (max-width: 680px) {
+      main { grid-template-columns: 1fr; }
+      #works, #bucketlist, #contact, .garden-accent { grid-column: 1; }
+      .hero-text h1 { font-size: 1.6em; }
+      nav { padding: 0 16px; }
+      .nav-links a { padding: 6px 10px; font-size: 0.78em; }
+      .profile-strip { padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#">JDG</a>
+  <div class="nav-links">
+    <a href="#about">About Me</a>
+    <a href="#contact">Contacts</a>
+    <a href="#works">My Works</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img class="hero-birds" src="bird.gif" alt="birds">
+  <div class="hero-text">
+    <h1>JAMES DIO S. GALBO</h1>
+    <div class="japanese">ジェームズ・ディオ ✨</div>
+    <span class="badge">BSCS · University of Bohol</span>
+  </div>
+</div>
+
+<!-- PROFILE STRIP -->
+<div class="profile-strip">
+  <img src="https://i.imgur.com/L5KNf8G.png" alt="James Dio Galbo">
+  <div class="info">
+    <div class="role">Full Stack Developer · CS Student</div>
+    <div class="bio">Passionate about technology, music, and building meaningful digital experiences.</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="card" id="about-sidebar">
+      <h2>Details</h2>
+      <div class="info-row"><span class="icon">🎂</span><span>Age: 20</span></div>
+      <div class="info-row"><span class="icon">📍</span><span>Bool District, Tagbilaran City, Bohol</span></div>
+      <div class="info-row"><span class="icon">✉️</span>
+        <a href="mailto:jdsgalbo@universityofbohol.edu.ph">jdsgalbo@universityofbohol.edu.ph</a>
+      </div>
+      <div class="info-row"><span class="icon">🎓</span><span>University of Bohol — BSCS</span></div>
+      <div class="info-row"><span class="icon">🎵</span><span>Singing · Music · Tech</span></div>
+      <div class="info-row"><span class="icon">🎮</span><span>Pokémon fan · Reader</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Find Me</h2>
+      <div class="social-row">
+        <a class="social-btn fb" href="https://www.facebook.com/james.dio.931348" target="_blank">f Facebook</a>
+        <a class="social-btn yt" href="https://www.youtube.com/@James-s5m8o" target="_blank">▶ YouTube</a>
+        <a class="social-btn ig" href="https://www.instagram.com/jeymesdio?igsh=MXZ1ajJiaWdyejkweA==" target="_blank">
+          <img src="instagram.png" style="width:14px;height:14px;filter:brightness(10)"> Instagram
+        </a>
+        <a class="social-btn gh" href="https://github.com/james2567/portfolioocto-meme" target="_blank">⚙ GitHub</a>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ABOUT -->
+  <section class="card" id="about">
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="about-block green">
+        I am a <strong>first-year BSCS student</strong> who values growth and self-improvement. I may appear quiet at first, but once comfortable, I become expressive and energetic. Peace of mind is important to me, and I consider both my own feelings and those of others when making decisions.
+      </div>
+      <div class="about-block purple">
+        Singing is one of my greatest passions — it allows me to express emotions and release stress. Along with <em>music</em>, I am deeply interested in technology and strive to excel academically and become a successful engineer. Regular exercise keeps me disciplined and focused.
+      </div>
+      <div class="about-block amber">
+        Above all, I aim to live freely while continuously improving myself. Success, to me, is not only about achievements but also personal growth, balance, and happiness as I move forward with confidence toward a fulfilling future.
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="card" id="works">
+    <h2>My Works</h2>
+    <div class="works-grid">
+
+      <a class="work-card featured"
+         href="https://web-app-wheat-tau.vercel.app/"
+         target="_blank">
+        <span class="wc-icon">🎓</span>
+        <span class="wc-title">Graduate School Enrollment System</span>
+        <span class="wc-desc">A full-stack Django web app for managing graduate school enrollment — built for UB, deployed on Vercel.</span>
+        <span class="wc-tag">★ Featured Project</span>
+      </a>
+
+      <a class="work-card" href="quotations.html">
+        <span class="wc-icon">📖</span>
+        <span class="wc-title">Quotations Page</span>
+        <span class="wc-desc">A curated collection of Bible verses, hugot lines, and inspiring sayings.</span>
+        <span class="wc-tag">HTML · CSS</span>
+      </a>
+
+      <a class="work-card" href="article.html">
+        <span class="wc-icon">📰</span>
+        <span class="wc-title">Article</span>
+        <span class="wc-desc">A written article page exploring topics close to my heart.</span>
+        <span class="wc-tag">HTML · CSS</span>
+      </a>
+
+      <a class="work-card" href="ourgroupsystem.html">
+        <span class="wc-icon">👥</span>
+        <span class="wc-title">Group System</span>
+        <span class="wc-desc">A collaborative group project built with my classmates.</span>
+        <span class="wc-tag">Group Project</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- BUCKET LIST -->
+  <section class="card" id="bucketlist">
+    <h2>CS Bucket List This Year 🎯</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Goal</th>
+          <th>Target Month</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Complete Python Projects</td><td>March</td></tr>
+        <tr><td>2</td><td>Learn HTML &amp; CSS (Advanced) — create a website</td><td>April</td></tr>
+        <tr><td>3</td><td>Build Personal Portfolio Website</td><td>May ✅</td></tr>
+        <tr><td>4</td><td>Learn Git &amp; GitHub Workflow</td><td>June</td></tr>
+        <tr><td>5</td><td>Create a Small Game in JavaScript</td><td>July</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- GARDEN ACCENT BANNER -->
+  <div class="garden-accent">
+    <a href="quotations.html">🌿 Read My Favorite Quotations →</a>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="card" id="contact">
+    <h2>Contacts</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="ci-icon">✉️</span>
+        <div>
+          <div style="font-weight:600;font-size:0.78em;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Email</div>
+          <a href="mailto:jdsgalbo@universityofbohol.edu.ph">jdsgalbo@universityofbohol.edu.ph</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">📍</span>
+        <div>
+          <div style="font-weight:600;font-size:0.78em;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Address</div>
+          Bool District, Tagbilaran City, Bohol
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">🎓</span>
+        <div>
+          <div style="font-weight:600;font-size:0.78em;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">School</div>
+          University of Bohol
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">📘</span>
+        <div>
+          <div style="font-weight:600;font-size:0.78em;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Facebook</div>
+          <a href="https://www.facebook.com/james.dio.931348" target="_blank">james.dio.931348</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 James Dio S. Galbo · BSCS · University of Bohol
+</footer>
+
+</body>
+</html>
